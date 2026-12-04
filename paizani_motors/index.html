@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paizani Motors — showroom automotivo completo, catálogo de veículos, autopeças e estúdio 3D interativo.">
+  <meta name="theme-color" content="#090909">
+  <title>PAIZANI MOTORS | Showroom & Autopeças</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root{
+      --bg:#090909;--panel:#111111;--panel-2:#171717;--gold:#c9a45c;--gold-light:#e6c783;
+      --white:#f4f1e9;--muted:#9b9993;--line:rgba(201,164,92,.22);--font:'DM Sans',sans-serif;--display:'Barlow Condensed',sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background:var(--bg);color:var(--white);font-family:var(--font);line-height:1.55;overflow-x:hidden}
+    body.modal-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+    .announcement{height:30px;background:var(--gold);color:#090909;display:flex;align-items:center;justify-content:center;gap:9px;font-size:9px;font-weight:800;letter-spacing:2px;text-align:center;padding:0 10px}
+    .gold-dot{width:5px;height:5px;border-radius:50%;background:#090909;flex-shrink:0}
+    .site-header{height:82px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;background:rgba(9,9,9,.96);border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:11px;min-width:205px}
+    .brand-mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;font:800 22px var(--display);color:var(--gold);letter-spacing:-2px;position:relative}
+    .brand-mark span{color:var(--white)}
+    .brand-name{font:800 18px var(--display);letter-spacing:1.5px;line-height:1.05}
+    .brand-name b{color:var(--gold)}
+    .brand-name small{display:block;font:600 8px var(--font);letter-spacing:2.3px;color:var(--muted);margin-top:5px}
+    .main-nav{display:flex;gap:26px}
+    .nav-link{font-size:11px;color:#b8b5ae;transition:.2s;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+    .nav-link:hover,.nav-link.active{color:var(--gold)}
+    .header-actions{display:flex;align-items:center;gap:14px}
+    .icon-button{border:0;background:none;color:var(--white);font-size:17px;position:relative;padding:8px;transition:.2s}
+    .icon-button:hover{color:var(--gold)}
+    .icon-button span{font-size:10px;font-weight:700;color:var(--gold);vertical-align:top;margin-left:2px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:13px 20px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;transition:.25s;border:1px solid transparent}
+    .button span{font-size:15px}
+    .button-gold{background:var(--gold);color:#111}
+    .button-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+    .button-outline{border-color:rgba(201,164,92,.6);color:var(--white);background:transparent}
+    .button-outline:hover{background:var(--gold);color:#111}
+    .header-cta{padding:11px 15px;font-size:9px}
+    .menu-toggle{display:none;background:none;border:0;color:var(--gold);font-size:25px}
+    .hero{min-height:650px;padding:85px 5.5% 65px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;position:relative;overflow:hidden}
+    .hero-grid{position:absolute;inset:0;opacity:.14;background-image:linear-gradient(rgba(201,164,92,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,92,.12) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,#000,transparent 85%)}
+    .hero-content{position:relative;z-index:2;padding-bottom:15px}
+    .eyebrow{font-size:9px;font-weight:800;letter-spacing:2.4px;color:var(--gold);margin-bottom:16px;text-transform:uppercase}
+    .eyebrow span{display:inline-block;width:23px;height:1px;background:var(--gold);vertical-align:middle;margin-right:9px}
+    h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.94;letter-spacing:.5px}
+    .hero h1{font-size:clamp(72px,9vw,126px);letter-spacing:-2px}
+    h1 em,h2 em{font-style:normal;color:var(--gold)}
+    .hero-copy{max-width:410px;color:#aaa79f;font-size:13px;line-height:1.85;margin:24px 0 28px}
+    .hero-actions{display:flex;gap:11px;flex-wrap:wrap}
+    .hero-stats{display:flex;gap:35px;margin-top:55px}
+    .hero-stats div{display:flex;flex-direction:column;gap:4px}
+    .hero-stats strong{font:700 28px var(--display);color:var(--gold)}
+    .hero-stats span{font-size:9px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+    .hero-visual{position:relative;padding:20px 0 20px 20px}
+    .hero-image-frame{height:440px;position:relative;overflow:hidden;border:1px solid rgba(201,164,92,.25)}
+    .hero-image-frame img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.82)}
+    .image-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,9,.28),transparent 70%),linear-gradient(0deg,rgba(9,9,9,.7),transparent 45%)}
+    .hero-image-label{position:absolute;bottom:27px;left:30px;display:flex;flex-direction:column}
+    .hero-image-label span{font-size:9px;letter-spacing:3px;color:var(--gold)}
+    .hero-image-label b{font:700 28px var(--display);letter-spacing:1px}
+    .hero-side-label{position:absolute;right:-28px;top:50%;writing-mode:vertical-rl;font-size:8px;letter-spacing:3px;color:var(--muted)}
+    .hero-ring{position:absolute;width:170px;height:170px;border:1px solid rgba(201,164,92,.28);border-radius:50%;right:-45px;top:-35px;z-index:-1}
+    .scroll-cue{position:absolute;bottom:20px;left:5.5%;font-size:8px;letter-spacing:2px;color:var(--muted)}
+    .scroll-cue span{color:var(--gold);font-size:15px;margin-left:10px}
+    .trust-strip{min-height:58px;background:#111;display:flex;align-items:center;justify-content:center;gap:30px;color:#aaa69d;font-size:9px;letter-spacing:2px;font-weight:700;flex-wrap:wrap;padding:12px;border-top:1px solid #1e1d1a;border-bottom:1px solid #1e1d1a}
+    .trust-strip i{height:4px;width:4px;border-radius:50%;background:var(--gold)}
+    .section{padding:95px 5.5%}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:35px}
+    .section-heading h2,.about-copy h2,.contact-section h2{font-size:clamp(42px,5vw,66px)}
+    .section-description{max-width:360px;color:var(--muted);font-size:11.5px;line-height:1.85}
+    .catalog-toolbar{display:grid;grid-template-columns:minmax(220px,1.8fr) 1fr 1fr 1fr;gap:10px;margin-bottom:15px}
+    .search-box{height:46px;background:#141414;border:1px solid #292723;display:flex;align-items:center;padding:0 14px;gap:10px}
+    .search-box span{color:var(--gold);font-size:20px}
+    .search-box input{background:none;border:0;outline:0;color:var(--white);width:100%;font-size:11.5px}
+    .search-box input::placeholder{color:#777}
+    .catalog-toolbar select{height:46px;background:#141414;border:1px solid #292723;color:#c9c6bd;padding:0 12px;min-width:0;font-size:11px;outline:none}
+    .catalog-toolbar select:focus,.search-box:focus-within{border-color:var(--gold)}
+    .filter-chips{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 24px}
+    .chip{padding:7px 13px;background:#141414;border:1px solid #292723;color:#aaa;font-size:9.5px;font-weight:600;letter-spacing:.5px;transition:.2s}
+    .chip.active,.chip:hover{border-color:var(--gold);color:var(--gold);background:#1b1812}
+    .vehicle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .vehicle-card,.part-card{background:#121212;border:1px solid #242321;transition:.25s;min-width:0;display:flex;flex-direction:column}
+    .vehicle-card:hover,.part-card:hover{transform:translateY(-5px);border-color:rgba(201,164,92,.6)}
+    .vehicle-image{height:215px;position:relative;overflow:hidden;background:#1b1b1b}
+    .vehicle-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:saturate(.85)}
+    .vehicle-card:hover .vehicle-image img{transform:scale(1.05)}
+    .card-tag{position:absolute;top:12px;left:12px;background:var(--gold);color:#111;font-size:8px;font-weight:800;letter-spacing:1px;padding:5px 9px}
+    .favorite-toggle{position:absolute;right:12px;top:11px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.6);color:#fff;font-size:16px;display:grid;place-items:center;transition:.2s}
+    .favorite-toggle:hover,.favorite-toggle.is-favorite{color:var(--gold);border-color:var(--gold)}
+    .vehicle-info,.part-info{padding:18px;display:flex;flex-direction:column;flex:1}
+    .vehicle-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:9.5px;letter-spacing:.8px;font-weight:600}
+    .vehicle-info h3,.part-info h3{font:700 24px var(--display);margin:8px 0 4px}
+    .vehicle-sub{font-size:11px;color:#8e8b84;margin-bottom:12px}
+    .vehicle-specs{display:flex;gap:12px;flex-wrap:wrap;padding:11px 0;border-top:1px solid #292723;color:#b5b2aa;font-size:9.5px;margin-top:auto}
+    .vehicle-price-row{display:flex;align-items:end;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid #1e1d1a}
+    .price-label{display:block;font-size:8px;color:var(--muted);letter-spacing:1px}
+    .price{font:700 24px var(--display);color:var(--gold)}
+    .card-link{background:none;border:0;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 0}
+    .card-link:hover{color:var(--gold-light)}
+    .catalog-footer{display:flex;justify-content:space-between;align-items:center;margin-top:26px;color:var(--muted);font-size:11px;padding-top:14px;border-top:1px solid #1e1d1a}
+    .text-button{background:none;border:0;color:var(--gold);font-size:10.5px;font-weight:700}
+    .feature-banner{background:#101010;display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;padding:85px 5.5%;align-items:center;border-top:1px solid #25221b;border-bottom:1px solid #25221b}
+    .feature-copy h2{font-size:clamp(46px,5.5vw,72px)}
+    .feature-copy>p:not(.eyebrow){font-size:12px;color:var(--muted);line-height:1.85;max-width:380px;margin:18px 0 22px}
+    .studio-controls{display:flex;flex-direction:column;gap:16px;background:#151515;border:1px solid #26231d;padding:18px}
+    .control-group label{display:flex;justify-content:space-between;font-size:9px;font-weight:800;letter-spacing:1.4px;color:#b8b4ab;margin-bottom:9px}
+    .control-group label span{color:var(--gold);font-family:monospace;font-size:11px}
+    .color-swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .swatch{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.2);transition:.2s;position:relative;overflow:hidden}
+    .swatch:hover,.swatch.active{transform:scale(1.15);border-color:var(--gold);box-shadow:0 0 0 2px #111,0 0 0 4px var(--gold)}
+    .custom-picker-btn{background:conic-gradient(red,yellow,lime,aqua,blue,magenta,red);display:grid;place-items:center;cursor:pointer;border:2px solid #fff}
+    .custom-picker-btn span{background:rgba(0,0,0,.7);color:#fff;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;line-height:1}
+    .custom-picker-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .finish-buttons{display:flex;flex-wrap:wrap;gap:6px}
+    .chip-btn{padding:7px 11px;background:#1c1b18;border:1px solid #302d26;color:#b8b4ab;font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;transition:.2s}
+    .chip-btn:hover,.chip-btn.active{border-color:var(--gold);color:#111;background:var(--gold)}
+    .feature-note{font-size:9px;color:var(--gold);letter-spacing:1.5px;margin-top:20px;font-weight:700}
+    .live-dot{display:inline-block;width:7px;height:7px;background:#9dbb71;border-radius:50%;margin-right:8px;box-shadow:0 0 10px #9dbb71}
+    .viewer-wrap{border:1px solid rgba(201,164,92,.3);background:radial-gradient(ellipse at center,#242018 0,#0d0d0d 72%);min-width:0}
+    .viewer-topline,.viewer-controls{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#9d978b;font-size:8.5px;letter-spacing:1.3px;font-weight:700}
+    .viewer-topline{border-bottom:1px solid rgba(201,164,92,.18)}
+    .upload-glb-btn{background:rgba(201,164,92,.15);border:1px solid var(--gold);color:var(--gold);padding:5px 10px;cursor:pointer;transition:.2s}
+    .upload-glb-btn:hover{background:var(--gold);color:#111}
+    .car-viewer{height:430px;position:relative;overflow:hidden;cursor:grab}
+    .car-viewer:active{cursor:grabbing}
+    .car-viewer canvas{display:block;width:100%;height:100%}
+    .viewer-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:11px;letter-spacing:2px;z-index:2;pointer-events:none;background:rgba(13,13,13,.85)}
+    .viewer-reset{background:none;border:0;color:var(--gold);font-size:8.5px;letter-spacing:1px;font-weight:800}
+    .parts-section{background:#0c0c0c}
+    .parts-categories{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:25px}
+    .category-tile{background:#151515;border:1px solid #282621;padding:16px 8px;text-align:center;color:#c8c3b8;transition:.2s}
+    .category-tile span{display:block;font-size:22px;margin-bottom:6px;color:var(--gold)}
+    .category-tile b{font-size:9.5px;font-weight:700;letter-spacing:.4px}
+    .category-tile:hover,.category-tile.active{border-color:var(--gold);color:var(--gold);background:#1d1a14}
+    .parts-toolbar{grid-template-columns:minmax(220px,2fr) 1fr 1fr;margin-top:24px}
+    .parts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .part-image{height:160px;background:#1a1a1a;display:grid;place-items:center;overflow:hidden;position:relative}
+    .part-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:.4s}
+    .part-card:hover .part-image img{transform:scale(1.06)}
+    .part-info h3{font-size:20px;min-height:40px}
+    .part-info .vehicle-meta{margin-bottom:6px}
+    .part-fitment{font-size:10px;color:var(--muted);min-height:30px;line-height:1.4}
+    .part-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid #292723}
+    .part-bottom .price{font-size:21px}
+    .brand-wall{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #282621;border-left:1px solid #282621}
+    .brand-item{height:84px;display:grid;place-items:center;border-right:1px solid #282621;border-bottom:1px solid #282621;color:#aaa69d;font:700 18px var(--display);letter-spacing:1.2px;transition:.2s;background:transparent}
+    .brand-item:hover,.brand-item.active{color:var(--gold);background:#17140e}
+    .compact-heading{margin-bottom:30px}
+    .about-section{display:grid;grid-template-columns:1fr 1fr;min-height:440px;background:#111}
+    .about-image{position:relative;min-height:400px}
+    .about-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.65) saturate(.75)}
+    .about-image span{position:absolute;bottom:25px;left:30px;color:var(--gold);font-size:9px;letter-spacing:3px;font-weight:700}
+    .about-copy{padding:70px 10% 65px}
+    .about-copy>p:not(.eyebrow){font-size:12.5px;color:var(--muted);line-height:1.95;margin:22px 0}
+    .about-copy .about-small{font-size:10.5px!important;border-left:2px solid var(--gold);padding-left:13px;color:#c2beb5}
+    .contact-section{padding:80px 5.5%;display:flex;justify-content:space-between;align-items:center;gap:30px;background:var(--gold);color:#111}
+    .contact-section .eyebrow{color:#342713}
+    .contact-section h2 em{color:#fff4dc}
+    .contact-card{max-width:380px}
+    .contact-card p{font-size:12.5px;line-height:1.85;margin-bottom:20px;color:#2b2316;font-weight:500}
+    .contact-card .button{background:#111;color:var(--gold)}
+    .contact-card .button:hover{background:#222;color:var(--gold-light)}
+    .contact-card small{display:block;font-size:9.5px;color:#4a3c25;margin-top:13px}
+    .site-footer{min-height:100px;padding:25px 5.5%;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:9px;letter-spacing:1.2px;border-top:1px solid #1c1b18}
+    .footer-brand{min-width:auto}
+    .footer-brand .brand-mark{width:35px;height:35px;font-size:18px}
+    .footer-brand .brand-name{font-size:15px}
+    .back-top{color:var(--gold);font-weight:700}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}
+    .modal-backdrop.open{display:flex}
+    .modal-panel{width:min(880px,100%);max-height:92vh;overflow:auto;background:#111;border:1px solid var(--line);position:relative;padding:30px}
+    .modal-close{background:none;border:0;color:var(--gold);font-size:29px;line-height:1}
+    .modal-panel>.modal-close{position:absolute;right:18px;top:13px;z-index:2}
+    .detail-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:27px;align-items:start}
+    .detail-layout img{width:100%;height:310px;object-fit:cover;border:1px solid #26241f}
+    .detail-layout h2{font-size:42px;margin:8px 0}
+    .detail-description{font-size:12px;color:var(--muted);line-height:1.8;margin:12px 0}
+    .detail-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+    .detail-list div{padding:9px 11px;background:#191919;border:1px solid #252420}
+    .detail-list small{display:block;color:var(--muted);font-size:8.5px;text-transform:uppercase;letter-spacing:.6px}
+    .detail-list b{font-size:11.5px}
+    .finance-box{background:#171613;border:1px solid rgba(201,164,92,.3);padding:14px;margin:16px 0}
+    .finance-box h4{font:700 15px var(--display);letter-spacing:1px;color:var(--gold);margin-bottom:10px}
+    .finance-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;margin-bottom:8px}
+    .finance-row input[type="range"]{flex:1;accent-color:var(--gold)}
+    .finance-result{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #292723;margin-top:8px}
+    .finance-result strong{font:700 22px var(--display);color:var(--gold)}
+    .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .drawer{position:fixed;right:0;top:0;bottom:0;width:min(430px,100%);background:#111;z-index:60;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+    .drawer.open{transform:translateX(0)}
+    .drawer-header{padding:24px;border-bottom:1px solid #292723;display:flex;justify-content:space-between;align-items:center}
+    .drawer-header h3{font-size:27px}
+    .drawer-content{padding:20px;overflow:auto;flex:1}
+    .drawer-empty{color:var(--muted);font-size:12px;text-align:center;padding:60px 15px;line-height:1.8}
+    .drawer-item{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid #292723;align-items:center}
+    .drawer-item img{width:85px;height:62px;object-fit:cover;border:1px solid #292723}
+    .drawer-item h4{font:700 18px var(--display)}
+    .drawer-item small{color:var(--gold);font-size:11px;font-weight:700}
+    .drawer-item button{background:none;border:0;color:#9b9993;font-size:9.5px;margin-top:5px;text-decoration:underline}
+    .drawer-item button:hover{color:#ff5e5e}
+    .drawer-footer{padding:20px;border-top:1px solid #292723;background:#0d0d0d}
+    .drawer-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .drawer-total span{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--muted)}
+    .drawer-total strong{font:700 26px var(--display);color:var(--gold)}
+    .drawer-footer p{font-size:10px;color:var(--muted);margin-bottom:13px}
+    .drawer-footer .button{width:100%}
+    .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--gold);color:#111;padding:12px 22px;font-size:11px;font-weight:800;letter-spacing:.5px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 10px 25px rgba(0,0,0,.6)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .empty-state{grid-column:1/-1;padding:50px 20px;text-align:center;border:1px dashed #39352b;color:var(--muted);font-size:12px}
+    @media(max-width:1050px){
+      .main-nav{gap:16px}.header-cta{display:none}.hero{padding-top:70px}
+      .vehicle-grid{grid-template-columns:repeat(2,1fr)}.parts-grid{grid-template-columns:repeat(3,1fr)}
+      .parts-categories{grid-template-columns:repeat(4,1fr)}.brand-wall{grid-template-columns:repeat(4,1fr)}.feature-banner{grid-template-columns:1fr}
+    }
+    @media(max-width:760px){
+      .site-header{height:70px;padding:0 5%}.menu-toggle{display:block;order:3}
+      .main-nav{display:none;position:absolute;top:70px;left:0;right:0;background:#101010;padding:18px 5%;flex-direction:column;border-bottom:1px solid var(--line);gap:18px}
+      .main-nav.open{display:flex}.header-actions{margin-left:auto;margin-right:12px}.brand{min-width:0}.brand-name{font-size:15px}.brand-mark{width:36px;height:36px}
+      .hero{grid-template-columns:1fr;padding:60px 5% 70px;gap:35px}.hero h1{font-size:78px}.hero-visual{padding:0 10px}.hero-image-frame{height:300px}.hero-side-label{right:-7px}.hero-stats{margin-top:35px;gap:23px}
+      .section{padding:70px 5%}.section-heading{display:block}.section-description{margin-top:15px}
+      .catalog-toolbar,.parts-toolbar{grid-template-columns:1fr 1fr}.search-box{grid-column:1/-1}
+      .vehicle-grid{grid-template-columns:1fr 1fr;gap:12px}.vehicle-image{height:160px}.car-viewer{height:330px}
+      .parts-categories{grid-template-columns:repeat(3,1fr)}.parts-grid{grid-template-columns:repeat(2,1fr)}.brand-wall{grid-template-columns:repeat(3,1fr)}
+      .about-section{grid-template-columns:1fr}.about-image{min-height:260px}.about-copy{padding:50px 7%}
+      .contact-section{padding:65px 5%;display:block}.contact-card{margin-top:25px}.detail-layout{grid-template-columns:1fr}.detail-layout img{height:220px}
+    }
+    @media(max-width:480px){
+      .vehicle-grid,.parts-grid{grid-template-columns:1fr}.catalog-toolbar,.parts-toolbar{grid-template-columns:1fr}.search-box{grid-column:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement"><span class="gold-dot"></span> SHOWROOM COMPLETO • TODAS AS MARCAS • AUTOPEÇAS E PERFORMANCE</div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Paizani Motors início">
+      <span class="brand-mark">P<span>M</span></span>
+      <span class="brand-name">PAIZANI <b>MOTORS</b><small>SHOWROOM & AUTOPEÇAS</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#inicio" class="nav-link active">Início</a>
+      <a href="#veiculos" class="nav-link">Veículos</a>
+      <a href="#experiencia3d" class="nav-link">Estúdio 3D</a>
+      <a href="#pecas" class="nav-link">Autopeças</a>
+      <a href="#marcas" class="nav-link">Marcas</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="favoritesButton" aria-label="Ver favoritos" title="Favoritos">♡ <span id="favoriteCount">0</span></button>
+      <button class="icon-button cart-button" id="cartButton" aria-label="Ver lista de interesse" title="Lista de Interesse">▱ <span id="cartCount">0</span></button>
+      <a class="button button-gold header-cta" href="#contato">Fale conosco <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> O SEU PRÓXIMO NÍVEL COMEÇA AQUI</p>
+        <h1>PAIXÃO QUE<br><em>MOVE.</em></h1>
+        <p class="hero-copy">Showroom multimarcas completo: dos clássicos nacionais e populares aos superesportivos de luxo, além de linha completa de peças e performance.</p>
+        <div class="hero-actions">
+          <a href="#veiculos" class="button button-gold">Explorar veículos <span>→</span></a>
+          <a href="#experiencia3d" class="button button-outline">Configurador 3D</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statVehicles">36</strong><span>Modelos no Showroom</span></div>
+          <div><strong id="statParts">32</strong><span>Peças e Sistemas</span></div>
+          <div><strong>16M+</strong><span>Cores no Estúdio 3D</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=85" alt="Carro esportivo em destaque">
+          <div class="image-shade"></div>
+          <div class="hero-image-label"><span>PAIZANI MOTORS</span><b>DRIVE YOUR STYLE.</b></div>
+        </div>
+        <div class="hero-side-label">AUTOMOTIVE CULTURE / 2026</div>
+        <div class="hero-ring"></div>
+      </div>
+      <a href="#veiculos" class="scroll-cue">ROLE PARA EXPLORAR <span>↓</span></a>
+    </section>
+
+    <section class="trust-strip">
+      <span>18 MONTADORAS</span><i></i><span>TODAS AS CATEGORIAS</span><i></i><span>12 SISTEMAS DE AUTOPEÇAS</span><i></i><span>ESTÚDIO 3D SEM BUGS</span>
+    </section>
+
+    <section class="section vehicles-section" id="veiculos">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / SHOWROOM MULTIMARCAS</p><h2>ENCONTRE SEU <em>PRÓXIMO CARRO.</em></h2></div>
+        <p class="section-description">Catálogo completo cobrindo Hatches, Sedans, SUVs, Picapes, Esportivos, Clássicos e Elétricos das principais montadoras.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <label class="search-box"><span>⌕</span><input id="vehicleSearch" type="search" placeholder="Buscar marca, modelo, ano ou versão..."></label>
+        <select id="brandFilter" aria-label="Filtrar por marca"><option value="">Todas as marcas</option></select>
+        <select id="categoryFilter" aria-label="Filtrar por categoria">
+          <option value="">Todas as categorias</option>
+          <option value="Hatch">Hatch</option>
+          <option value="Sedan">Sedan</option>
+          <option value="SUV">SUV</option>
+          <option value="Picape">Picape</option>
+          <option value="Esportivo">Esportivo</option>
+          <option value="Superesportivo">Superesportivo</option>
+          <option value="Clássico">Clássico</option>
+          <option value="Elétrico">Elétrico</option>
+        </select>
+        <select id="sortVehicles" aria-label="Ordenar veículos">
+          <option value="featured">Destaques</option>
+          <option value="price-asc">Menor preço</option>
+          <option value="price-desc">Maior preço</option>
+          <option value="year-desc">Mais novos</option>
+          <option value="power-desc">Maior potência</option>
+        </select>
+      </div>
+      <div class="filter-chips" id="brandChips"></div>
+      <div class="vehicle-grid" id="vehicleGrid" aria-live="polite"></div>
+      <div class="catalog-footer">
+        <span id="vehicleResultCount">Carregando catálogo...</span>
+        <button class="text-button" id="clearVehicleFilters">Limpar filtros ↗</button>
+      </div>
+    </section>
+
+    <section class="feature-banner" id="experiencia3d">
+      <div class="feature-copy">
+        <p class="eyebrow">02 / ESTÚDIO 3D INTERATIVO</p>
+        <h2>CUSTOMIZE EM<br><em>TEMPO REAL.</em></h2>
+        <p>Gire em 360°, aproxime nos detalhes, escolha <b>qualquer cor do espectro</b>, mude o acabamento da pintura, acenda os faróis ou importe seu próprio arquivo <b>.GLB / .GLTF</b>.</p>
+
+        <div class="studio-controls">
+          <div class="control-group">
+            <label>COR DA CARROCERIA <span id="activeColorHex">#C9A45C</span></label>
+            <div class="color-swatches" id="colorSwatches">
+              <button class="swatch active" data-color="#c9a45c" style="background:#c9a45c" title="Dourado Paizani"></button>
+              <button class="swatch" data-color="#b80c09" style="background:#b80c09" title="Vermelho Corsa"></button>
+              <button class="swatch" data-color="#0b0c0e" style="background:#0b0c0e" title="Preto Obsidiana"></button>
+              <button class="swatch" data-color="#f2f4f7" style="background:#f2f4f7" title="Branco Alpino"></button>
+              <button class="swatch" data-color="#0f3460" style="background:#0f3460" title="Azul Meia-Noite"></button>
+              <button class="swatch" data-color="#1b4332" style="background:#1b4332" title="Verde Britânico"></button>
+              <button class="swatch" data-color="#e85d04" style="background:#e85d04" title="Laranja McLaren"></button>
+              <button class="swatch" data-color="#f4a261" style="background:#f4a261" title="Amarelo Giallo"></button>
+              <button class="swatch" data-color="#4a4e69" style="background:#4a4e69" title="Cinza Nardo"></button>
+              <button class="swatch" data-color="#5a189a" style="background:#5a189a" title="Roxo Ultravioleta"></button>
+              <label class="swatch custom-picker-btn" title="Escolher qualquer cor">
+                <span>+</span>
+                <input type="color" id="customColorPicker" value="#c9a45c" aria-label="Seletor de cor livre">
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>ACABAMENTO DA PINTURA</label>
+            <div class="finish-buttons" id="finishButtons">
+              <button class="chip-btn active" data-finish="metallic">Metálico</button>
+              <button class="chip-btn" data-finish="pearl">Perolizado</button>
+              <button class="chip-btn" data-finish="matte">Fosco</button>
+              <button class="chip-btn" data-finish="chrome">Cromado</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>ÂNGULOS DE CÂMERA & AÇÕES</label>
+            <div class="finish-buttons" id="cameraAngles">
+              <button class="chip-btn active" data-angle="studio">Estúdio</button>
+              <button class="chip-btn" data-angle="front">Dianteira</button>
+              <button class="chip-btn" data-angle="wheel">Roda & Freio</button>
+              <button class="chip-btn" data-angle="rear">Traseira</button>
+              <button class="chip-btn active" id="toggleLights">Faróis: ON</button>
+              <button class="chip-btn active" id="toggleAutoRotate">Giro: ON</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-note"><span class="live-dot"></span> RENDERIZAÇÃO PBR ATIVA • 100% ESTÁVEL</div>
+      </div>
+
+      <div class="viewer-wrap">
+        <div class="viewer-topline">
+          <span id="modelStatusLabel">PAIZANI 3D GARAGE • SUPERESPORTIVO GT</span>
+          <label class="upload-glb-btn" title="Carregar arquivo 3D .glb ou .gltf">
+            ↑ ABRIR .GLB
+            <input type="file" id="glbUploadInput" accept=".glb,.gltf" hidden>
+          </label>
+        </div>
+        <div id="car3d" class="car-viewer">
+          <div class="viewer-loading" id="viewerLoading">Inicializando estúdio 3D...</div>
+        </div>
+        <div class="viewer-controls">
+          <span>ARRASTE PARA GIRAR 360°</span>
+          <button id="reset3d" class="viewer-reset">↺ REINICIAR VISÃO</button>
+          <span>SCROLL PARA ZOOM</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section parts-section" id="pecas">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / AUTOPEÇAS & PERFORMANCE</p><h2>PEÇAS PARA<br><em>TODOS OS SISTEMAS.</em></h2></div>
+        <p class="section-description">Catálogo abrangente dividido em 12 sistemas automotivos: motor, turbo, câmbio, freios, suspensão, elétrica, arrefecimento, iluminação e mais.</p>
+      </div>
+      <div class="parts-categories" id="partsCategories"></div>
+      <div class="catalog-toolbar parts-toolbar">
+        <label class="search-box"><span>⌕</span><input id="partSearch" type="search" placeholder="Buscar peça, marca, código ou aplicação..."></label>
+        <select id="partBrandFilter" aria-label="Filtrar marca da peça"><option value="">Todas as marcas</option></select>
+        <select id="partSort" aria-label="Ordenar peças">
+          <option value="featured">Destaques</option>
+          <option value="price-asc">Menor preço</option>
+          <option value="price-desc">Maior preço</option>
+        </select>
+      </div>
+      <div class="parts-grid" id="partsGrid" aria-live="polite"></div>
+      <div class="catalog-footer">
+        <span id="partsResultCount">Carregando peças...</span>
+        <button class="text-button" id="clearPartFilters">Limpar filtros ↗</button>
+      </div>
+    </section>
+
+    <section class="section brands-section" id="marcas">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">04 / UNIVERSO AUTOMOTIVO</p><h2>MARCAS DO <em>SHOWROOM.</em></h2></div>
+        <p class="section-description">Clique em qualquer montadora abaixo para filtrar instantaneamente os veículos disponíveis no showroom.</p>
+      </div>
+      <div class="brand-wall" id="brandWall"></div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="about-image"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85" alt="Detalhe de oficina automotiva"><span>BUILT FOR THE DRIVE</span></div>
+      <div class="about-copy">
+        <p class="eyebrow">05 / SOBRE A PAIZANI</p>
+        <h2>MAIS QUE CARROS.<br><em>UMA CULTURA.</em></h2>
+        <p>A Paizani Motors reúne entusiastas, colecionadores e motoristas exigentes em um ecossistema digital completo: showroom multimarcas, catálogo técnico de autopeças e estúdio 3D em tempo real.</p>
+        <p class="about-small">Projeto completo com filtros inteligentes, simulador de financiamento, lista de interesse com soma automática e integração direta via WhatsApp.</p>
+        <a class="button button-outline" href="#contato">Falar com consultor <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato">
+      <div><p class="eyebrow">06 / ATENDIMENTO ESPECIALIZADO</p><h2>VAMOS CONVERSAR<br><em>SOBRE MOTORES?</em></h2></div>
+      <div class="contact-card">
+        <p>Quer cotar uma peça específica, simular financiamento ou agendar visita ao showroom? Nossa equipe responde rápido pelo WhatsApp.</p>
+        <a class="button button-gold" id="whatsappLink" href="#" target="_blank" rel="noopener">Iniciar conversa <span>↗</span></a>
+        <small>Edite a constante <b>WHATSAPP_NUMBER</b> no script para seu número comercial.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">P<span>M</span></span><span class="brand-name">PAIZANI <b>MOTORS</b><small>SHOWROOM & AUTOPEÇAS</small></span></a>
+    <span>© 2026 PAIZANI MOTORS. TODOS OS DIREITOS RESERVADOS.</span>
+    <a href="#inicio" class="back-top">VOLTAR AO TOPO ↑</a>
+  </footer>
+
+  <div class="modal-backdrop" id="vehicleModal" aria-hidden="true">
+    <div class="modal-panel vehicle-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalVehicleTitle">
+      <button class="modal-close" data-close="vehicleModal" aria-label="Fechar">×</button>
+      <div id="vehicleModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="partModal" aria-hidden="true">
+    <div class="modal-panel part-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalPartTitle">
+      <button class="modal-close" data-close="partModal" aria-label="Fechar">×</button>
+      <div id="partModalContent"></div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div><p class="eyebrow">SUA SELEÇÃO</p><h3>LISTA DE INTERESSE</h3></div>
+      <button class="modal-close" id="closeCart" aria-label="Fechar">×</button>
+    </div>
+    <div class="drawer-content" id="cartContent"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total"><span>TOTAL ESTIMADO</span><strong id="cartTotalValue">R$ 0</strong></div>
+      <p>Envie sua lista diretamente para nossa equipe confirmar estoque e condições.</p>
+      <a class="button button-gold" id="cartWhatsapp" href="#" target="_blank" rel="noopener">Enviar lista no WhatsApp ↗</a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    const WHATSAPP_NUMBER = "5541999999999";
+
+    const vehicles = [
+      {id:1,brand:"Volkswagen",model:"Golf GTI MK8",version:"2.0 TSI DSG",year:2024,category:"Hatch",price:269900,powerNum:245,power:"245 cv",transmission:"DSG 7",fuel:"Gasolina",drive:"Dianteira",tag:"ESPORTIVO",image:"https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=900&q=80",description:"Referência mundial entre os hot hatches, combinando desempenho turbo, diferencial eletrônico e precisão dinâmica."},
+      {id:2,brand:"Volkswagen",model:"Nivus Highline",version:"200 TSI Automático",year:2025,category:"SUV",price:149900,powerNum:128,power:"128 cv",transmission:"Automático",fuel:"Flex",drive:"Dianteira",tag:"SUV COUPÉ",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",description:"SUV coupé urbano com painel digital Active Info Display, ACC e motor turbo eficiente."},
+      {id:3,brand:"Volkswagen",model:"Amarok V6 Extreme",version:"3.0 TDI 4Motion",year:2024,category:"Picape",price:324900,powerNum:258,power:"258 cv",transmission:"Automático 8",fuel:"Diesel",drive:"4x4 Integral",tag:"V6 TURBO",image:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80",description:"Picape média com motor V6 de 59,1 kgfm de torque e estabilidade referência no asfalto."},
+      {id:4,brand:"Volkswagen",model:"Fusca 1600S Bizorrão",version:"1.6 Dupla Carburação",year:1975,category:"Clássico",price:95000,powerNum:65,power:"65 cv",transmission:"Manual 4",fuel:"Gasolina",drive:"Traseira",tag:"COLECIONADOR",image:"https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80",description:"Clássico nacional restaurado em padrão de coleção, placa preta e mecânica original."},
+      {id:5,brand:"Chevrolet",model:"Camaro SS",version:"6.2 V8 Aspirado",year:2023,category:"Esportivo",price:465000,powerNum:461,power:"461 cv",transmission:"Automático 10",fuel:"Gasolina",drive:"Traseira",tag:"V8 MUSCLE",image:"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=900&q=80",description:"Muscle car icônico com ronco inconfundível do V8 LT1, freios Brembo e suspensão Magnetic Ride."},
+      {id:6,brand:"Chevrolet",model:"Onix RS Turbo",version:"1.0 Turbo",year:2025,category:"Hatch",price:114900,powerNum:116,power:"116 cv",transmission:"Automático 6",fuel:"Flex",drive:"Dianteira",tag:"URBANO",image:"https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80",description:"Hatch compacto com visual esportivo RS, acabamento escurecido e conectividade Wi-Fi nativa."},
+      {id:7,brand:"Chevrolet",model:"S10 High Country",version:"2.8 Turbo Diesel",year:2025,category:"Picape",price:298900,powerNum:207,power:"207 cv",transmission:"Automático 8",fuel:"Diesel",drive:"4x4",tag:"4X4 DIESEL",image:"https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=900&q=80",description:"Picape robusta preparada para trabalho pesado e conforto rodoviário com pacote completo de segurança."},
+      {id:8,brand:"Chevrolet",model:"Opala Diplomata SE",version:"4.1 6 Cilindros",year:1990,category:"Clássico",price:138000,powerNum:141,power:"141 cv",transmission:"Manual 5",fuel:"Gasolina",drive:"Traseira",tag:"CLÁSSICO",image:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",description:"Ícone nacional de 6 cilindros em linha, interior monocromático impecável e mecânica revisada."},
+      {id:9,brand:"Fiat",model:"Pulse Abarth",version:"1.3 Turbo 270",year:2025,category:"SUV",price:152900,powerNum:185,power:"185 cv",transmission:"Automático 6",fuel:"Flex",drive:"Dianteira",tag:"ABARTH",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80",description:"Primeiro SUV desenvolvido pela divisão esportiva Abarth, com modo Poison e escapamento duplo."},
+      {id:10,brand:"Fiat",model:"Fastback Limited Edition",version:"1.3 Turbo 270",year:2025,category:"SUV",price:164900,powerNum:185,power:"185 cv",transmission:"Automático 6",fuel:"Flex",drive:"Dianteira",tag:"DESIGN",image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80",description:"SUV coupé com amplo porta-malas de 600 litros e motorização turbo de alta resposta."},
+      {id:11,brand:"Ford",model:"Mustang GT Performance",version:"5.0 V8 Coyote",year:2024,category:"Esportivo",price:529000,powerNum:488,power:"488 cv",transmission:"Automático 10",fuel:"Gasolina",drive:"Traseira",tag:"V8 COYOTE",image:"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=900&q=80",description:"Sétima geração do lendário Mustang com painel imersivo e motor V8 aspirado de alta rotação."},
+      {id:12,brand:"Ford",model:"Ranger Limited V6",version:"3.0 V6 Turbo Diesel",year:2025,category:"Picape",price:339900,powerNum:250,power:"250 cv",transmission:"Automático 10",fuel:"Diesel",drive:"4x4",tag:"PICAPE",image:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80",description:"Nova geração com chassi reforçado, telas digitais verticais e tração 4x4 sob demanda."},
+      {id:13,brand:"Toyota",model:"Corolla GR-Sport",version:"2.0 Dynamic Force",year:2025,category:"Sedan",price:184900,powerNum:175,power:"175 cv",transmission:"CVT 10 marchas",fuel:"Flex",drive:"Dianteira",tag:"GAZOO RACING",image:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80",description:"Sedan consagrado com acerto de suspensão Gazoo Racing, confiabilidade e acabamento exclusivo."},
+      {id:14,brand:"Toyota",model:"Hilux GR-Sport",version:"2.8 Turbo Diesel",year:2025,category:"Picape",price:369900,powerNum:224,power:"224 cv",transmission:"Automático 6",fuel:"Diesel",drive:"4x4",tag:"OFF-ROAD",image:"https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=900&q=80",description:"Bitolas alargadas, amortecedores monotubo e robustez extrema para qualquer terreno."},
+      {id:15,brand:"Honda",model:"Civic Type R",version:"2.0 VTEC Turbo",year:2024,category:"Hatch",price:429900,powerNum:297,power:"297 cv",transmission:"Manual 6",fuel:"Gasolina",drive:"Dianteira",tag:"TYPE R",image:"https://images.unsplash.com/photo-1594070319944-7c0cbebb6f58?auto=format&fit=crop&w=900&q=80",description:"O tração dianteira mais rápido de Nürburgring, com câmbio manual de engates cirúrgicos."},
+      {id:16,brand:"Honda",model:"HR-V Touring",version:"1.5 VTEC Turbo",year:2025,category:"SUV",price:195900,powerNum:177,power:"177 cv",transmission:"CVT",fuel:"Flex",drive:"Dianteira",tag:"TURBO",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",description:"SUV refinado com pacote Honda Sensing completo e excelente aproveitamento interno."},
+      {id:17,brand:"Hyundai",model:"HB20S Platinum Plus",version:"1.0 TGDI",year:2025,category:"Sedan",price:122900,powerNum:120,power:"120 cv",transmission:"Automático 6",fuel:"Flex",drive:"Dianteira",tag:"COMPACTO",image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80",description:"Sedan compacto equipado com assistente de permanência em faixa, alerta de ponto cego e motor turbo."},
+      {id:18,brand:"Hyundai",model:"Creta N Line",version:"1.0 TGDI",year:2025,category:"SUV",price:181900,powerNum:120,power:"120 cv",transmission:"Automático 6",fuel:"Flex",drive:"Dianteira",tag:"N LINE",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80",description:"Design esportivo N Line com teto solar panorâmico, câmeras 360° e acabamento interno exclusivo."},
+      {id:19,brand:"Jeep",model:"Compass Blackhawk",version:"2.0 Hurricane 4 Turbo",year:2025,category:"SUV",price:279900,powerNum:272,power:"272 cv",transmission:"Automático 9",fuel:"Gasolina",drive:"4x4",tag:"272 CV",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",description:"Equipado com o motor Hurricane 4 de 272 cv, indo de 0 a 100 km/h em apenas 6,3 segundos."},
+      {id:20,brand:"Jeep",model:"Wrangler Rubicon",version:"2.0 Turbo 4x4",year:2024,category:"SUV",price:499900,powerNum:272,power:"272 cv",transmission:"Automático 8",fuel:"Gasolina",drive:"4x4 Rock-Trac",tag:"4X4 EXTREMO",image:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80",description:"Capacidade off-road lendária com bloqueio eletrônico dos diferenciais e barra estabilizadora desconectável."},
+      {id:21,brand:"BMW",model:"M3 Competition",version:"3.0 TwinPower Turbo",year:2024,category:"Sedan",price:749900,powerNum:510,power:"510 cv",transmission:"M Steptronic 8",fuel:"Gasolina",drive:"Traseira",tag:"M POWER",image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80",description:"Sedan de alta performance com motor 6 cilindros biturbo, teto em fibra de carbono e telemetria M Drift."},
+      {id:22,brand:"BMW",model:"320i M Sport",version:"2.0 TwinPower Turbo",year:2025,category:"Sedan",price:364900,powerNum:184,power:"184 cv",transmission:"Automático 8",fuel:"Flex",drive:"Traseira",tag:"EXECUTIVO",image:"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80",description:"Equilíbrio perfeito de peso 50:50, tração traseira e BMW Live Cockpit Curved Display."},
+      {id:23,brand:"Mercedes-Benz",model:"C 300 AMG Line",version:"2.0 Turbo Híbrido Leve",year:2024,category:"Sedan",price:389900,powerNum:258,power:"258 cv",transmission:"9G-TRONIC",fuel:"Gasolina",drive:"Traseira",tag:"LUXO",image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80",description:"Interior inspirado no Classe S com sistema MBUX de última geração e pacote estético AMG."},
+      {id:24,brand:"Mercedes-Benz",model:"AMG A 45 S 4MATIC+",version:"2.0 Turbo Handcrafted",year:2024,category:"Hatch",price:569900,powerNum:421,power:"421 cv",transmission:"AMG Speedshift 8",fuel:"Gasolina",drive:"Integral",tag:"421 CV",image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80",description:"O motor 2.0 quatro cilindros mais potente produzido em série no mundo, montado à mão em Affalterbach."},
+      {id:25,brand:"Audi",model:"RS 6 Avant",version:"4.0 V8 TFSI Quattro",year:2024,category:"Esportivo",price:1180000,powerNum:600,power:"600 cv",transmission:"Tiptronic 8",fuel:"Gasolina",drive:"Quattro",tag:"WAGON V8",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80",description:"Perua superesportiva de 600 cv capaz de unir uso familiar diário com desempenho de pista."},
+      {id:26,brand:"Audi",model:"e-tron GT Quattro",version:"Elétrico Dual Motor",year:2024,category:"Elétrico",price:699900,powerNum:530,power:"530 cv",transmission:"2 Marchas",fuel:"Elétrico",drive:"Quattro",tag:"ELÉTRICO",image:"https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=80",description:"Gran Turismo 100% elétrico com arquitetura de 800V, recarga ultrarrápida e design escultural."},
+      {id:27,brand:"Porsche",model:"911 Carrera S (992)",version:"3.0 Boxer Biturbo",year:2024,category:"Superesportivo",price:1150000,powerNum:450,power:"450 cv",transmission:"PDK 8",fuel:"Gasolina",drive:"Traseira",tag:"ÍCONE 911",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",description:"A referência absoluta entre carros esportivos: motor boxer traseiro, câmbio PDK e precisão cirúrgica."},
+      {id:28,brand:"Porsche",model:"Taycan Turbo S",version:"Performance Battery Plus",year:2024,category:"Elétrico",price:980000,powerNum:761,power:"761 cv",transmission:"2 Marchas",fuel:"Elétrico",drive:"Integral",tag:"761 CV",image:"https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=80",description:"Aceleração instantânea de 0 a 100 km/h em 2,8 segundos com o DNA dinâmico legítimo da Porsche."},
+      {id:29,brand:"Ferrari",model:"458 Italia",version:"4.5 V8 Aspirado",year:2015,category:"Superesportivo",price:2450000,powerNum:570,power:"570 cv",transmission:"F1 Dupla Embreagem",fuel:"Gasolina",drive:"Traseira",tag:"V8 9.000 RPM",image:"https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=900&q=80",description:"Última Ferrari V8 central aspirada desenhada pela Pininfarina, atingindo 9.000 rpm."},
+      {id:30,brand:"Lamborghini",model:"Huracán EVO",version:"5.2 V10 Aspirado",year:2023,category:"Superesportivo",price:3690000,powerNum:640,power:"640 cv",transmission:"LDF 7",fuel:"Gasolina",drive:"Integral",tag:"V10 EXOTIC",image:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80",description:"Motor V10 atmosférico com esterçamento nas quatro rodas e aerodinâmica ativa LDVI."},
+      {id:31,brand:"Nissan",model:"GT-R R35 Black Edition",version:"3.8 V6 Biturbo",year:2021,category:"Superesportivo",price:1290000,powerNum:572,power:"572 cv",transmission:"Dupla Embreagem 6",fuel:"Gasolina",drive:"ATTESA E-TS 4WD",tag:"GODZILLA",image:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80",description:"Lenda japonesa montada artesanalmente pelos mestres Takumi, com tração integral inteligente."},
+      {id:32,brand:"Subaru",model:"WRX STI",version:"2.5 Boxer Turbo",year:2021,category:"Esportivo",price:319900,powerNum:310,power:"310 cv",transmission:"Manual 6",fuel:"Gasolina",drive:"Symmetrical AWD",tag:"RALLY DNA",image:"https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=900&q=80",description:"Ícone dos ralis com diferencial central controlável DCCD, câmbio manual e tração integral simétrica."},
+      {id:33,brand:"Mitsubishi",model:"Lancer Evolution X",version:"2.0 MIVEC Turbo",year:2015,category:"Esportivo",price:249900,powerNum:295,power:"295 cv",transmission:"TC-SST 6",fuel:"Gasolina",drive:"S-AWC 4WD",tag:"EVO X",image:"https://images.unsplash.com/photo-1594070319944-7c0cbebb6f58?auto=format&fit=crop&w=900&q=80",description:"Sistema Super All-Wheel Control (S-AWC), bancos Recaro e freios Brembo de fábrica."},
+      {id:34,brand:"Mitsubishi",model:"L200 Triton Sport HPE-S",version:"2.4 Turbo Diesel",year:2025,category:"Picape",price:289900,powerNum:190,power:"190 cv",transmission:"Automático 6",fuel:"Diesel",drive:"Super Select 4WD",tag:"4X4",image:"https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=900&q=80",description:"Tração Super Select II que permite rodar em 4x4 mesmo no asfalto seco com total segurança."},
+      {id:35,brand:"Volvo",model:"XC60 Recharge Ultimate",version:"T8 Plug-in Hybrid",year:2025,category:"SUV",price:459900,powerNum:462,power:"462 cv",transmission:"Geartronic 8",fuel:"Híbrido",drive:"AWD",tag:"HÍBRIDO",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",description:"SUV escandinavo referência mundial em segurança, som Bowers & Wilkins e 462 cv combinados."},
+      {id:36,brand:"Volvo",model:"EX30 Ultra",version:"Single Motor Extended",year:2025,category:"Elétrico",price:279900,powerNum:272,power:"272 cv",transmission:"Automático",fuel:"Elétrico",drive:"Traseira",tag:"ELÉTRICO",image:"https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=80",description:"SUV compacto 100% elétrico com menor pegada de carbono da marca e desempenho surpreendente."}
+    ];
+
+    const parts = [
+      {id:101,name:"Kit Pistões e Bielas Forjados",brand:"IAPEL / SPA",category:"Motor",price:4890,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Motores AP, EA111, EA888 e Honda K20",description:"Conjunto forjado em liga de alumínio aeroespacial e aço 4340 para projetos turbo de alta pressão."},
+      {id:102,name:"Kit Correia Dentada + Tensor",brand:"Gates",category:"Motor",price:460,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Linha VW, Chevrolet, Fiat e Ford",description:"Kit completo original de distribuição sincronizada com rolamento tensor e polia guia."},
+      {id:103,name:"Jogo de Velas Iridium IX (4 un.)",brand:"NGK",category:"Motor",price:340,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Motores Aspirados, Turbo e Injeção Direta",description:"Eletrodo central de irídio ultrafino que garante centelha estável, partidas rápidas e economia."},
+      {id:104,name:"Óleo Sintético 5W40 100% + Filtro",brand:"Motul",category:"Motor",price:390,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"4 Litros Motul 8100 X-cess + Filtro Mann",description:"Lubrificante 100% sintético homologado Porsche A40, BMW LL-01 e VW 502.00."},
+      {id:105,name:"Turbocompressor .50 / .63 T4",brand:"Master Power",category:"Turbo & Admissão",price:3190,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Projetos de 250 cv a 550 cv",description:"Turbina roletada de alta eficiência volumétrica com rotor billet fresado em CNC."},
+      {id:106,name:"Intercooler Frontal Alumínio Bar & Plate",brand:"SPA Turbo",category:"Turbo & Admissão",price:1690,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Universal • Bocais 2,5 ou 3 polegadas",description:"Resfriador de ar comprimido de alta troca térmica para redução drástica da temperatura de admissão."},
+      {id:107,name:"Filtro de Ar Esportivo Inbox / Cônico",brand:"K&N",category:"Turbo & Admissão",price:540,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Consulte código por modelo",description:"Elemento filtrante lavável e reutilizável em algodão cirúrgico com fluxo de ar ampliado."},
+      {id:108,name:"Injeção Programável FT450",brand:"FuelTech",category:"Injeção & Eletrônica",price:4250,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Motores 1 a 12 cilindros • Chicote incluso",description:"ECU programável com tela touchscreen colorida, datalogger interno e controle de tração."},
+      {id:109,name:"Bomba de Combustível 12 Bar Interna",brand:"Walbro / Dinâmica",category:"Injeção & Eletrônica",price:780,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Gasolina, Etanol e Metanol (255 L/h)",description:"Bomba de alta vazão para suprir motores preparados sem queda de pressão em alta rotação."},
+      {id:110,name:"Bateria Automotiva AGM Start-Stop 70Ah",brand:"Moura",category:"Injeção & Eletrônica",price:1150,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Veículos com Start-Stop e eletrônica embarcada",description:"Tecnologia AGM de ciclo profundo com alta corrente de partida a frio (CCA)."},
+      {id:111,name:"Kit Embreagem Cerâmica 6 Pastilhas",brand:"Ceramic Power",category:"Câmbio & Embreagem",price:1590,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Suporta até 45 kgfm de torque",description:"Platô reforçado + disco de cerâmica com molas para uso misto rua e pista."},
+      {id:112,name:"Kit Troca de Óleo Câmbio Automático / DSG",brand:"ZF / Pentosin",category:"Câmbio & Embreagem",price:1290,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Câmbios ZF 8HP, DSG DQ250 e Aisin 6",description:"Fluido sintético específico + filtro interno + junta do cárter para trocas suaves."},
+      {id:113,name:"Par de Discos de Freio Perfurados e Slotados",brand:"Fremax Carbon+",category:"Freios",price:890,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Dianteiros • Alto teor de carbono",description:"Dissipação superior de calor e limpeza constante das pastilhas em frenagens severas."},
+      {id:114,name:"Jogo de Pastilhas de Freio Cerâmica",brand:"Brembo",category:"Freios",price:690,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Linha Premium, Esportivos e SUVs",description:"Composto cerâmico silencioso, baixo pó nas rodas e mordida inicial imediata."},
+      {id:115,name:"Fluido de Freio Racing DOT 5.1 (500ml)",brand:"Motul RBF 600",category:"Freios",price:165,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Ponto de ebulição seco 312°C",description:"Fluido 100% sintético para evitar fading do pedal em serras e track days."},
+      {id:116,name:"Kit Suspensão Coilover Regulável",brand:"Tebão / Macaulay",category:"Suspensão",price:2690,image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80",fitment:"Regulagem milimétrica de altura",description:"Amortecedores pressurizados com rosca slim e molas progressivas para ajuste exato do stance."},
+      {id:117,name:"Jogo 4 Amortecedores Pressurizados",brand:"KYB / Cofap",category:"Suspensão",price:1480,image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80",fitment:"Reposição padrão original (OEM)",description:"Amortecedores a gás bitubo que devolvem a estabilidade, conforto e segurança originais."},
+      {id:118,name:"Kit Molas Esportivas Progressivas",brand:"Eibach Pro-Kit",category:"Suspensão",price:1790,image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80",fitment:"Rebaixamento de 30mm a 35mm",description:"Abaixa o centro de gravidade melhorando curvas sem comprometer o conforto diário."},
+      {id:119,name:"Jogo de Rodas Aro 18 Flow Forming",brand:"OZ Racing / KR",category:"Rodas",price:4890,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Furações 4x100, 5x100, 5x112 e 5x114,3",description:"Rodas leves de alta resistência estrutural com acabamento diamantado ou grafite fosco."},
+      {id:120,name:"Jogo de Rodas Aro 20 Forjadas",brand:"Vossen Style",category:"Rodas",price:7900,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"SUVs e Sedans Premium • Tala 8.5 / 9.5",description:"Design côncavo agressivo, menor massa não suspensa e visual exclusivo."},
+      {id:121,name:"Pneu Pilot Sport 5 225/40 R18 (Unidade)",brand:"Michelin",category:"Pneus",price:1190,image:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80",fitment:"Índice 92Y • Alta performance",description:"Aderência excepcional em piso seco e molhado com tecnologia MaxTouch Construction."},
+      {id:122,name:"Pneu All-Terrain T/A KO2 265/65 R17",brand:"BFGoodrich",category:"Pneus",price:1490,image:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80",fitment:"Picapes e SUVs 4x4",description:"Laterais reforçadas CoreGard resistentes a cortes e tração superior na lama, terra e asfalto."},
+      {id:123,name:"Downpipe Inox 304 3 Polegadas",brand:"THS / Barenwald",category:"Escapamento",price:1590,image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80",fitment:"Motores TSI, THP, BMW N20/B48 e Honda Turbo",description:"Fabricado em aço inox 304 soldado no processo TIG, libera fluxo dos gases e melhora o spool."},
+      {id:124,name:"Abafador Esportivo Inox Saída Dupla",brand:"JK / Luzian",category:"Escapamento",price:790,image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80",fitment:"Entrada 2,5 pol • Ponteira 3,5 pol",description:"Ronco grave e encorpado com manta termoacústica de alta durabilidade."},
+      {id:125,name:"Radiador de Água em Alumínio Brasado",brand:"Valeo / Visconde",category:"Arrefecimento",price:980,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Linha Nacional e Importados",description:"Colmeia de alta eficiência térmica para manter o motor na temperatura ideal mesmo no trânsito."},
+      {id:126,name:"Bomba d'Água + Válvula Termostática",brand:"SKF / Wahler",category:"Arrefecimento",price:520,image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",fitment:"Rotor metálico reforçado",description:"Conjunto preventivo essencial contra superaquecimento do cabeçote."},
+      {id:127,name:"Kit Farol Full LED Projetor Bi-LED",brand:"Philips Ultinon",category:"Iluminação",price:890,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Encaixes H1, H4, H7, H11 e HB4 • 6000K",description:"Linha de corte precisa que não ofusca motoristas contrários e aumenta em 200% o alcance visual."},
+      {id:128,name:"Lanterna Traseira Full LED Sequencial",brand:"Arteb / Import",category:"Iluminação",price:1890,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Golf, Civic, Corolla, Cruze e Lancer",description:"Seta dinâmica sequencial com acabamento fumê e instalação plug-and-play."},
+      {id:129,name:"Volante Esportivo Base Reta + Cubo",brand:"Lotse / Shutt",category:"Acessórios",price:820,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Revestimento em Camurça ou Couro",description:"Empunhadura anatômica com tarja central dourada para máxima precisão ao volante."},
+      {id:130,name:"Banco Concha Esportivo Reclinável (Par)",brand:"Sparco / Metal Horse",category:"Acessórios",price:3490,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Acompanha trilhos universais",description:"Apoio lateral pronunciado para curvas rápidas com passagem para cinto de 4 pontos."},
+      {id:131,name:"Multimídia Flutuante 10\" CarPlay & Android",brand:"Pioneer",category:"Acessórios",price:2190,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Apple CarPlay e Android Auto sem fio",description:"Tela capacitiva HD, equalizador gráfico de 13 bandas e entrada para câmera de ré."},
+      {id:132,name:"Kit Estética Automotiva Vitrificação",brand:"Vonixx / Meguiar's",category:"Acessórios",price:490,image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80",fitment:"Vitrificador 9H + Shampoo Neutro + Microfibras",description:"Proteção cerâmica de até 3 anos contra raios UV, seiva de árvores e sujeira."}
+    ];
+
+    const categories = [
+      {name:"Todas",icon:"✦"},{name:"Motor",icon:"⚙"},{name:"Turbo & Admissão",icon:"♨"},
+      {name:"Injeção & Eletrônica",icon:"⚡"},{name:"Câmbio & Embreagem",icon:"⛭"},{name:"Freios",icon:"▣"},
+      {name:"Suspensão",icon:"↕"},{name:"Rodas",icon:"◉"},{name:"Pneus",icon:"◌"},
+      {name:"Escapamento",icon:"≋"},{name:"Arrefecimento",icon:"❄"},{name:"Iluminação",icon:"☀"},{name:"Acessórios",icon:"✧"}
+    ];
+
+    const brands = ["AUDI","BMW","CHEVROLET","FERRARI","FIAT","FORD","HONDA","HYUNDAI","JEEP","LAMBORGHINI","MERCEDES-BENZ","MITSUBISHI","NISSAN","PORSCHE","SUBARU","TOYOTA","VOLKSWAGEN","VOLVO"];
+
+    const state = {
+      vehicleSearch:"",brand:"",category:"",sort:"featured",
+      partSearch:"",partBrand:"",partSort:"featured",partCategory:"Todas",
+      favorites:loadJSON("pm_favorites",[]),
+      cart:loadJSON("pm_interest",[])
+    };
+
+    function loadJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+    function saveState(){localStorage.setItem("pm_favorites",JSON.stringify(state.favorites));localStorage.setItem("pm_interest",JSON.stringify(state.cart))}
+    function money(value){return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0})}
+    function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+    function toast(message){const el=document.querySelector("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+    function openModal(id){document.getElementById(id).classList.add("open");document.body.classList.add("modal-open")}
+    function closeModal(id){document.getElementById(id).classList.remove("open");if(!document.querySelector(".modal-backdrop.open"))document.body.classList.remove("modal-open")}
+
+    function setupFilters(){
+      const vehicleBrands=[...new Set(vehicles.map(v=>v.brand))].sort();
+      const partBrands=[...new Set(parts.map(p=>p.brand))].sort();
+      document.querySelector("#brandFilter").innerHTML='<option value="">Todas as marcas</option>'+vehicleBrands.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
+      document.querySelector("#partBrandFilter").innerHTML='<option value="">Todas as marcas</option>'+partBrands.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
+      document.querySelector("#brandChips").innerHTML=['Todas',...vehicleBrands].map(b=>`<button class="chip ${b==="Todas"?"active":""}" data-brand="${b==="Todas"?"":escapeHTML(b)}">${escapeHTML(b)}</button>`).join("");
+      document.querySelector("#brandWall").innerHTML=brands.map(b=>`<button class="brand-item" data-wall-brand="${escapeHTML(b)}">${escapeHTML(b)}</button>`).join("");
+      document.querySelector("#partsCategories").innerHTML=categories.map(c=>`<button class="category-tile ${c.name==="Todas"?"active":""}" data-category="${escapeHTML(c.name)}"><span>${c.icon}</span><b>${escapeHTML(c.name)}</b></button>`).join("");
+      document.querySelector("#statVehicles").textContent=vehicles.length;
+      document.querySelector("#statParts").textContent=parts.length;
+    }
+
+    function renderVehicles(){
+      let list=vehicles.filter(v=>{
+        const text=`${v.brand} ${v.model} ${v.version} ${v.category} ${v.year} ${v.fuel}`.toLowerCase();
+        return text.includes(state.vehicleSearch.toLowerCase())&&(!state.brand||v.brand===state.brand)&&(!state.category||v.category===state.category);
+      });
+      if(state.sort==="price-asc")list.sort((a,b)=>a.price-b.price);
+      if(state.sort==="price-desc")list.sort((a,b)=>b.price-a.price);
+      if(state.sort==="year-desc")list.sort((a,b)=>b.year-a.year);
+      if(state.sort==="power-desc")list.sort((a,b)=>b.powerNum-a.powerNum);
+
+      document.querySelector("#vehicleResultCount").textContent=`Exibindo ${list.length} de ${vehicles.length} veículo(s)`;
+      document.querySelector("#vehicleGrid").innerHTML=list.length?list.map(v=>`
+        <article class="vehicle-card">
+          <div class="vehicle-image">
+            <img src="${v.image}" alt="${escapeHTML(v.brand+" "+v.model)}" loading="lazy">
+            <span class="card-tag">${escapeHTML(v.tag)}</span>
+            <button class="favorite-toggle ${state.favorites.includes(v.id)?"is-favorite":""}" data-favorite="${v.id}" aria-label="Favoritar">${state.favorites.includes(v.id)?"♥":"♡"}</button>
+          </div>
+          <div class="vehicle-info">
+            <div class="vehicle-meta"><span>${escapeHTML(v.brand.toUpperCase())}</span><span>${v.year} • ${escapeHTML(v.category.toUpperCase())}</span></div>
+            <h3>${escapeHTML(v.model)}</h3>
+            <div class="vehicle-sub">${escapeHTML(v.version)}</div>
+            <div class="vehicle-specs">
+              <span>⚡ ${escapeHTML(v.power)}</span>
+              <span>◈ ${escapeHTML(v.transmission)}</span>
+              <span>⛽ ${escapeHTML(v.fuel)}</span>
+            </div>
+            <div class="vehicle-price-row">
+              <div><span class="price-label">VALOR DE REFERÊNCIA</span><strong class="price">${money(v.price)}</strong></div>
+              <button class="card-link" data-vehicle="${v.id}">DETALHES ↗</button>
+            </div>
+          </div>
+        </article>`).join(""):'<div class="empty-state">Nenhum veículo encontrado com os filtros atuais.</div>';
+
+      document.querySelectorAll("#brandChips .chip").forEach(chip=>chip.classList.toggle("active",chip.dataset.brand===state.brand));
+      document.querySelectorAll("#brandWall .brand-item").forEach(item=>item.classList.toggle("active",item.dataset.wallBrand===state.brand));
+    }
+
+    function renderParts(){
+      let list=parts.filter(p=>{
+        const text=`${p.name} ${p.brand} ${p.category} ${p.fitment} ${p.description}`.toLowerCase();
+        return text.includes(state.partSearch.toLowerCase())&&(!state.partBrand||p.brand===state.partBrand)&&(state.partCategory==="Todas"||p.category===state.partCategory);
+      });
+      if(state.partSort==="price-asc")list.sort((a,b)=>a.price-b.price);
+      if(state.partSort==="price-desc")list.sort((a,b)=>b.price-a.price);
+
+      document.querySelector("#partsResultCount").textContent=`Exibindo ${list.length} de ${parts.length} peça(s)`;
+      document.querySelector("#partsGrid").innerHTML=list.length?list.map(p=>`
+        <article class="part-card">
+          <div class="part-image">
+            <img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy">
+            <span class="card-tag">${escapeHTML(p.category.toUpperCase())}</span>
+          </div>
+          <div class="part-info">
+            <div class="vehicle-meta"><span>${escapeHTML(p.brand.toUpperCase())}</span><span>CÓD #${p.id}</span></div>
+            <h3>${escapeHTML(p.name)}</h3>
+            <p class="part-fitment">${escapeHTML(p.fitment)}</p>
+            <div class="part-bottom">
+              <strong class="price">${money(p.price)}</strong>
+              <button class="card-link" data-part="${p.id}">DETALHES ↗</button>
+            </div>
+          </div>
+        </article>`).join(""):'<div class="empty-state">Nenhuma peça encontrada nesta categoria.</div>';
+
+      document.querySelectorAll(".category-tile").forEach(tile=>tile.classList.toggle("active",tile.dataset.category===state.partCategory));
+    }
+
+    function renderCounts(){
+      document.querySelector("#favoriteCount").textContent=state.favorites.length;
+      document.querySelector("#cartCount").textContent=state.cart.length;
+    }
+
+    function showVehicle(id){
+      const v=vehicles.find(item=>item.id===Number(id));
+      if(!v)return;
+      const defaultDown=Math.round(v.price*0.3);
+
+      document.querySelector("#vehicleModalContent").innerHTML=`
+        <div class="detail-layout">
+          <div>
+            <img src="${v.image}" alt="${escapeHTML(v.model)}">
+            <div class="finance-box">
+              <h4>SIMULADOR DE FINANCIAMENTO</h4>
+              <div class="finance-row">
+                <span>Entrada (<b id="downPctLabel">30%</b>):</span>
+                <input type="range" id="downPaymentRange" min="10" max="70" step="5" value="30">
+                <b id="downValueLabel">${money(defaultDown)}</b>
+              </div>
+              <div class="finance-row">
+                <span>Parcelas:</span>
+                <select id="installmentsSelect" style="background:#111;border:1px solid #333;color:#fff;padding:4px 8px;font-size:11px">
+                  <option value="24">24x</option><option value="36">36x</option><option value="48" selected>48x</option><option value="60">60x</option>
+                </select>
+                <small style="color:var(--muted)">Taxa est. 1,49% a.m.</small>
+              </div>
+              <div class="finance-result">
+                <span style="font-size:10px;color:var(--muted)">PARCELA ESTIMADA</span>
+                <strong id="monthlyInstallment">R$ 0</strong>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="eyebrow">${escapeHTML(v.brand.toUpperCase())} / ${v.year}</p>
+            <h2 id="modalVehicleTitle">${escapeHTML(v.model)}</h2>
+            <p class="detail-description">${escapeHTML(v.description)}</p>
+            <strong class="price">${money(v.price)}</strong>
+            <div class="detail-list">
+              ${[["Versão",v.version],["Potência",v.power],["Câmbio",v.transmission],["Combustível",v.fuel],["Tração",v.drive],["Categoria",v.category]].map(([a,b])=>`<div><small>${a}</small><b>${escapeHTML(b)}</b></div>`).join("")}
+            </div>
+            <div class="detail-actions">
+              <button class="button button-gold" data-add-cart="vehicle:${v.id}">Adicionar à lista ↗</button>
+              <button class="button button-outline" data-contact="vehicle:${v.id}">Consultar no WhatsApp</button>
+            </div>
+          </div>
+        </div>`;
+
+      const range=document.querySelector("#downPaymentRange");
+      const select=document.querySelector("#installmentsSelect");
+      const updateCalc=()=>{
+        const pct=Number(range.value);
+        const months=Number(select.value);
+        const down=v.price*(pct/100);
+        const financed=v.price-down;
+        const rate=0.0149;
+        const pmt=(financed*rate)/(1-Math.pow(1+rate,-months));
+        document.querySelector("#downPctLabel").textContent=pct+"%";
+        document.querySelector("#downValueLabel").textContent=money(Math.round(down));
+        document.querySelector("#monthlyInstallment").textContent=money(Math.round(pmt))+"/mês";
+      };
+      range.addEventListener("input",updateCalc);
+      select.addEventListener("change",updateCalc);
+      updateCalc();
+      openModal("vehicleModal");
+    }
+
+    function showPart(id){
+      const p=parts.find(item=>item.id===Number(id));
+      if(!p)return;
+      document.querySelector("#partModalContent").innerHTML=`
+        <div class="detail-layout">
+          <img src="${p.image}" alt="${escapeHTML(p.name)}">
+          <div>
+            <p class="eyebrow">${escapeHTML(p.brand.toUpperCase())} / ${escapeHTML(p.category.toUpperCase())}</p>
+            <h2 id="modalPartTitle">${escapeHTML(p.name)}</h2>
+            <p class="detail-description">${escapeHTML(p.description)}</p>
+            <strong class="price">${money(p.price)}</strong>
+            <div class="detail-list">
+              <div><small>Fabricante</small><b>${escapeHTML(p.brand)}</b></div>
+              <div><small>Sistema</small><b>${escapeHTML(p.category)}</b></div>
+              <div><small>Aplicação</small><b>${escapeHTML(p.fitment)}</b></div>
+              <div><small>Código</small><b>#${p.id}</b></div>
+            </div>
+            <div class="detail-actions">
+              <button class="button button-gold" data-add-cart="part:${p.id}">Adicionar à lista ↗</button>
+              <button class="button button-outline" data-contact="part:${p.id}">Consultar compatibilidade</button>
+            </div>
+          </div>
+        </div>`;
+      openModal("partModal");
+    }
+
+    function addToCart(type,id){
+      const key=`${type}:${id}`;
+      if(!state.cart.includes(key)){
+        state.cart.push(key);
+        saveState();renderCounts();renderCart();
+        toast("Item adicionado à sua lista de interesse!");
+      }else{
+        toast("Este item já está na sua lista.");
+      }
+    }
+
+    function getItem(key){
+      const [type,id]=key.split(":");
+      return type==="vehicle"?vehicles.find(x=>x.id===Number(id)):parts.find(x=>x.id===Number(id));
+    }
+
+    function renderCart(){
+      const content=document.querySelector("#cartContent");
+      let total=0;
+      content.innerHTML=state.cart.length?state.cart.map(key=>{
+        const item=getItem(key);
+        if(!item)return"";
+        total+=item.price;
+        const name=item.model?`${item.brand} ${item.model}`:item.name;
+        return`<div class="drawer-item">
+          <img src="${item.image}" alt="">
+          <div>
+            <h4>${escapeHTML(name)}</h4>
+            <small>${money(item.price)}</small><br>
+            <button data-remove-cart="${key}">Remover item</button>
+          </div>
+        </div>`;
+      }).join(""):'<div class="drawer-empty">Sua lista está vazia.<br>Explore veículos ou autopeças e adicione itens para cotar tudo de uma vez.</div>';
+
+      document.querySelector("#cartTotalValue").textContent=money(total);
+      const lines=state.cart.map(key=>{
+        const item=getItem(key);
+        return item?`- ${item.brand} ${item.model||item.name} (${money(item.price)})`:"";
+      }).filter(Boolean).join("\n");
+
+      const message=encodeURIComponent(
+        state.cart.length
+          ?`Olá, Paizani Motors! Gostaria de consultar estes itens selecionados:\n${lines}\n\nTotal estimado: ${money(total)}`
+          :"Olá, Paizani Motors! Gostaria de atendimento."
+      );
+      document.querySelector("#cartWhatsapp").href=`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+    }
+
+    function contactItem(key){
+      const item=getItem(key);
+      if(!item)return;
+      const message=encodeURIComponent(`Olá! Gostaria de mais informações sobre ${item.brand} ${item.model||item.name} (${money(item.price)}) na Paizani Motors.`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,"_blank","noopener");
+    }
+
+    function bindEvents(){
+      document.querySelector("#vehicleSearch").addEventListener("input",e=>{state.vehicleSearch=e.target.value;renderVehicles()});
+      document.querySelector("#brandFilter").addEventListener("change",e=>{state.brand=e.target.value;renderVehicles()});
+      document.querySelector("#categoryFilter").addEventListener("change",e=>{state.category=e.target.value;renderVehicles()});
+      document.querySelector("#sortVehicles").addEventListener("change",e=>{state.sort=e.target.value;renderVehicles()});
+      document.querySelector("#partSearch").addEventListener("input",e=>{state.partSearch=e.target.value;renderParts()});
+      document.querySelector("#partBrandFilter").addEventListener("change",e=>{state.partBrand=e.target.value;renderParts()});
+      document.querySelector("#partSort").addEventListener("change",e=>{state.partSort=e.target.value;renderParts()});
+
+      document.querySelector("#clearVehicleFilters").addEventListener("click",()=>{
+        state.vehicleSearch="";state.brand="";state.category="";state.sort="featured";
+        document.querySelector("#vehicleSearch").value="";document.querySelector("#brandFilter").value="";
+        document.querySelector("#categoryFilter").value="";document.querySelector("#sortVehicles").value="featured";
+        renderVehicles();
+      });
+
+      document.querySelector("#clearPartFilters").addEventListener("click",()=>{
+        state.partSearch="";state.partBrand="";state.partCategory="Todas";state.partSort="featured";
+        document.querySelector("#partSearch").value="";document.querySelector("#partBrandFilter").value="";
+        document.querySelector("#partSort").value="featured";
+        renderParts();
+      });
+
+      document.querySelector("#brandChips").addEventListener("click",e=>{
+        const b=e.target.closest("[data-brand]");
+        if(!b)return;
+        state.brand=b.dataset.brand;
+        document.querySelector("#brandFilter").value=state.brand;
+        renderVehicles();
+      });
+
+      document.querySelector("#brandWall").addEventListener("click",e=>{
+        const b=e.target.closest("[data-wall-brand]");
+        if(!b)return;
+        const raw=b.dataset.wallBrand;
+        const match=vehicles.find(v=>v.brand.toUpperCase()===raw.toUpperCase());
+        state.brand=match?match.brand:raw;
+        document.querySelector("#brandFilter").value=state.brand;
+        renderVehicles();
+        document.querySelector("#veiculos").scrollIntoView({behavior:"smooth"});
+        toast(`Filtrando showroom: ${state.brand}`);
+      });
+
+      document.querySelector("#partsCategories").addEventListener("click",e=>{
+        const b=e.target.closest("[data-category]");
+        if(!b)return;
+        state.partCategory=b.dataset.category;
+        renderParts();
+      });
+
+      document.querySelector("#vehicleGrid").addEventListener("click",e=>{
+        const fav=e.target.closest("[data-favorite]");
+        if(fav){
+          const id=Number(fav.dataset.favorite);
+          state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];
+          saveState();renderVehicles();renderCounts();
+          toast(state.favorites.includes(id)?"Salvo nos favoritos!":"Removido dos favoritos.");
+          return;
+        }
+        const detail=e.target.closest("[data-vehicle]");
+        if(detail)showVehicle(detail.dataset.vehicle);
+      });
+
+      document.querySelector("#partsGrid").addEventListener("click",e=>{
+        const b=e.target.closest("[data-part]");
+        if(b)showPart(b.dataset.part);
+      });
+
+      document.body.addEventListener("click",e=>{
+        const close=e.target.closest("[data-close]");if(close)closeModal(close.dataset.close);
+        const add=e.target.closest("[data-add-cart]");if(add){const [type,id]=add.dataset.addCart.split(":");addToCart(type,id)}
+        const contact=e.target.closest("[data-contact]");if(contact)contactItem(contact.dataset.contact);
+        const remove=e.target.closest("[data-remove-cart]");if(remove){state.cart=state.cart.filter(x=>x!==remove.dataset.removeCart);saveState();renderCart();renderCounts()}
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal(backdrop.id)}));
+      document.querySelector("#cartButton").addEventListener("click",()=>{renderCart();document.querySelector("#cartDrawer").classList.add("open");document.querySelector("#cartDrawer").setAttribute("aria-hidden","false")});
+      document.querySelector("#closeCart").addEventListener("click",()=>{document.querySelector("#cartDrawer").classList.remove("open");document.querySelector("#cartDrawer").setAttribute("aria-hidden","true")});
+
+      document.querySelector("#favoritesButton").addEventListener("click",()=>{
+        const saved=vehicles.filter(v=>state.favorites.includes(v.id));
+        document.querySelector("#vehicleGrid").innerHTML=saved.length?saved.map(v=>`
+          <article class="vehicle-card">
+            <div class="vehicle-image">
+              <img src="${v.image}" alt="${escapeHTML(v.model)}">
+              <span class="card-tag">FAVORITO ♥</span>
+              <button class="favorite-toggle is-favorite" data-favorite="${v.id}">♥</button>
+            </div>
+            <div class="vehicle-info">
+              <div class="vehicle-meta"><span>${escapeHTML(v.brand.toUpperCase())}</span><span>${v.year}</span></div>
+              <h3>${escapeHTML(v.model)}</h3>
+              <div class="vehicle-price-row">
+                <strong class="price">${money(v.price)}</strong>
+                <button class="card-link" data-vehicle="${v.id}">DETALHES ↗</button>
+              </div>
+            </div>
+          </article>`).join(""):'<div class="empty-state">Você ainda não favoritou nenhum veículo.</div>';
+        document.querySelector("#vehicleResultCount").textContent=`Exibindo ${saved.length} favorito(s)`;
+        document.querySelector("#veiculos").scrollIntoView({behavior:"smooth"});
+      });
+
+      document.querySelector("#menuToggle").addEventListener("click",()=>{
+        const nav=document.querySelector("#mainNav");
+        const open=nav.classList.toggle("open");
+        document.querySelector("#menuToggle").setAttribute("aria-expanded",String(open));
+      });
+
+      document.querySelectorAll(".nav-link").forEach(link=>link.addEventListener("click",()=>{
+        document.querySelector("#mainNav").classList.remove("open");
+        document.querySelector("#menuToggle").setAttribute("aria-expanded","false");
+      }));
+
+      document.querySelector("#whatsappLink").href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Gostaria de falar com a equipe da Paizani Motors.")}`;
+      document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".modal-backdrop.open").forEach(m=>closeModal(m.id));document.querySelector("#cartDrawer").classList.remove("open");}});
+    }
+
+    async function init3D(){
+      const container=document.querySelector("#car3d");
+      const loadingEl=document.querySelector("#viewerLoading");
+      if(!container)return;
+      try{
+        const THREE=await import("three");
+        const { OrbitControls }=await import("three/addons/controls/OrbitControls.js");
+        const { GLTFLoader }=await import("three/addons/loaders/GLTFLoader.js");
+        const { DRACOLoader }=await import("three/addons/loaders/DRACOLoader.js");
+        const { RoomEnvironment }=await import("three/addons/environments/RoomEnvironment.js");
+
+        const width=container.clientWidth||600;
+        const height=container.clientHeight||430;
+        const scene=new THREE.Scene();
+        scene.background=new THREE.Color("#0e0d0b");
+        scene.fog=new THREE.FogExp2("#0e0d0b",0.032);
+
+        const camera=new THREE.PerspectiveCamera(36,width/height,0.1,100);
+        camera.position.set(4.6,1.85,5.2);
+
+        const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+        renderer.setSize(width,height);
+        renderer.outputColorSpace=THREE.SRGBColorSpace;
+        renderer.toneMapping=THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure=1.2;
+        renderer.shadowMap.enabled=true;
+        renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        const pmremGenerator=new THREE.PMREMGenerator(renderer);
+        scene.environment=pmremGenerator.fromScene(new RoomEnvironment(),0.04).texture;
+
+        scene.add(new THREE.HemisphereLight(0xfff5e4,0x1a1712,1.1));
+        const keyLight=new THREE.DirectionalLight(0xffe6ba,2.8);
+        keyLight.position.set(5,8,6);
+        keyLight.castShadow=true;
+        scene.add(keyLight);
+        scene.add(new THREE.DirectionalLight(0x9ec5ff,1.6).translateX(-6).translateY(4).translateZ(-5));
+
+        const stageGroup=new THREE.Group();
+        scene.add(stageGroup);
+
+        const platform=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.65,0.1,64),new THREE.MeshStandardMaterial({color:0x151412,metalness:0.75,roughness:0.25}));
+        platform.position.y=-0.05;platform.receiveShadow=true;stageGroup.add(platform);
+
+        const goldRing=new THREE.Mesh(new THREE.RingGeometry(3.42,3.52,64),new THREE.MeshBasicMaterial({color:0xc9a45c,side:THREE.DoubleSide}));
+        goldRing.rotation.x=-Math.PI/2;goldRing.position.y=0.002;stageGroup.add(goldRing);
+
+        const grid=new THREE.GridHelper(18,36,0x4d3d20,0x1d1b17);
+        grid.position.y=-0.1;scene.add(grid);
+
+        const controls=new OrbitControls(camera,renderer.domElement);
+        controls.enableDamping=true;controls.dampingFactor=0.06;controls.minDistance=2.6;controls.maxDistance=10;
+        controls.maxPolarAngle=Math.PI/2.03;controls.target.set(0,0.65,0);controls.autoRotate=true;controls.autoRotateSpeed=1.1;
+
+        let currentColor="#c9a45c",currentFinish="metallic",lightsOn=true;
+        const paintMaterials=[],headlightMaterials=[],headlightBeams=[];
+        let activeCarRoot=null;
+
+        function applyPaintStyle(){
+          const colorObj=new THREE.Color(currentColor);
+          paintMaterials.forEach(mat=>{
+            mat.color.copy(colorObj);
+            if(currentFinish==="metallic"){mat.metalness=0.82;mat.roughness=0.2;if("clearcoat" in mat){mat.clearcoat=1.0;mat.clearcoatRoughness=0.08;}}
+            else if(currentFinish==="pearl"){mat.metalness=0.62;mat.roughness=0.16;if("clearcoat" in mat){mat.clearcoat=1.0;mat.clearcoatRoughness=0.04;}}
+            else if(currentFinish==="matte"){mat.metalness=0.25;mat.roughness=0.68;if("clearcoat" in mat){mat.clearcoat=0.05;mat.clearcoatRoughness=0.7;}}
+            else if(currentFinish==="chrome"){mat.metalness=0.98;mat.roughness=0.06;if("clearcoat" in mat){mat.clearcoat=1.0;mat.clearcoatRoughness=0.02;}}
+            mat.needsUpdate=true;
+          });
+        }
+
+        function applyHeadlights(){
+          headlightMaterials.forEach(mat=>{mat.emissiveIntensity=lightsOn?2.8:0.0;mat.color.setHex(lightsOn?0xffffff:0x444444);});
+          headlightBeams.forEach(light=>{light.intensity=lightsOn?3.5:0;});
+        }
+
+        function buildProceduralGT(){
+          const car=new THREE.Group();
+          const bodyMat=new THREE.MeshPhysicalMaterial({color:currentColor,metalness:0.82,roughness:0.2,clearcoat:1,clearcoatRoughness:0.08});
+          paintMaterials.push(bodyMat);
+          const carbonMat=new THREE.MeshStandardMaterial({color:0x141414,metalness:0.4,roughness:0.45});
+          const glassMat=new THREE.MeshPhysicalMaterial({color:0x0b1218,metalness:0.1,roughness:0.08,transparent:true,opacity:0.86});
+          const rubberMat=new THREE.MeshStandardMaterial({color:0x0c0c0c,roughness:0.88});
+          const alloyMat=new THREE.MeshStandardMaterial({color:0xd8d5ce,metalness:0.92,roughness:0.18});
+          const caliperMat=new THREE.MeshStandardMaterial({color:0xc9a45c,metalness:0.8,roughness:0.25});
+          const headMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffe4ad,emissiveIntensity:2.8});
+          headlightMaterials.push(headMat);
+
+          const profile=new THREE.Shape();
+          profile.moveTo(-2.15,0.28);profile.lineTo(2.15,0.28);profile.quadraticCurveTo(2.26,0.45,2.1,0.64);
+          profile.lineTo(1.25,0.78);profile.quadraticCurveTo(0.45,1.22,-0.35,1.22);profile.lineTo(-1.45,0.88);
+          profile.lineTo(-2.12,0.82);profile.quadraticCurveTo(-2.22,0.52,-2.15,0.28);
+          const chassis=new THREE.Mesh(new THREE.ExtrudeGeometry(profile,{depth:1.68,bevelEnabled:true,bevelSegments:5,steps:2,bevelSize:0.09,bevelThickness:0.09}).translate(0,0,-0.84),bodyMat);
+          chassis.castShadow=true;car.add(chassis);
+
+          car.add(new THREE.Mesh(new THREE.BoxGeometry(1.75,0.46,1.46),glassMat).translateX(0.05).translateY(0.98));
+          car.add(new THREE.Mesh(new THREE.BoxGeometry(1.05,0.07,1.42),bodyMat).translateX(-0.08).translateY(1.22));
+
+          for(const z of [-0.62,0.62]){
+            const hl=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.08,0.38),headMat);
+            hl.position.set(2.14,0.58,z);car.add(hl);
+            const spot=new THREE.SpotLight(0xfff1d6,3.5,8,0.5,0.6);
+            spot.position.set(2.15,0.58,z);spot.target.position.set(5.5,0.1,z);
+            car.add(spot);car.add(spot.target);headlightBeams.push(spot);
+          }
+
+          [[1.36,0.38,0.88],[-1.36,0.38,0.88],[1.36,0.38,-0.88],[-1.36,0.38,-0.88]].forEach(([x,y,z])=>{
+            const wGroup=new THREE.Group();wGroup.position.set(x,y,z);
+            const tire=new THREE.Mesh(new THREE.CylinderGeometry(0.38,0.38,0.26,36),rubberMat);tire.rotation.x=Math.PI/2;wGroup.add(tire);
+            const rim=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.27,0.27,24),alloyMat);rim.rotation.x=Math.PI/2;wGroup.add(rim);
+            car.add(wGroup);
+          });
+          return car;
+        }
+
+        function setCarModel(modelRoot,label){
+          if(activeCarRoot)stageGroup.remove(activeCarRoot);
+          paintMaterials.length=0;headlightMaterials.length=0;headlightBeams.length=0;
+
+          const box=new THREE.Box3().setFromObject(modelRoot);
+          const size=box.getSize(new THREE.Vector3());
+          const scale=4.3/(Math.max(size.x,size.y,size.z)||1);
+          modelRoot.scale.setScalar(scale);
+
+          const scaledBox=new THREE.Box3().setFromObject(modelRoot);
+          const center=scaledBox.getCenter(new THREE.Vector3());
+          modelRoot.position.x-=center.x;modelRoot.position.z-=center.z;modelRoot.position.y-=scaledBox.min.y;
+
+          modelRoot.traverse(child=>{
+            if(child.isMesh){
+              child.castShadow=true;child.receiveShadow=true;
+              const mats=Array.isArray(child.material)?child.material:[child.material];
+              mats.forEach(m=>{
+                if(!m)return;
+                const name=(m.name+" "+child.name).toLowerCase();
+                if(name.includes("body")||name.includes("paint")||name.includes("carpaint")||name.includes("lataria"))paintMaterials.push(m);
+                else if(name.includes("light")||name.includes("headlight"))headlightMaterials.push(m);
+              });
+            }
+          });
+          if(paintMaterials.length===0){
+            modelRoot.traverse(child=>{
+              if(child.isMesh&&child.material&&!Array.isArray(child.material)){
+                const n=child.material.name.toLowerCase();
+                if(!n.includes("glass")&&!n.includes("tire")&&!n.includes("wheel")&&!n.includes("black"))paintMaterials.push(child.material);
+              }
+            });
+          }
+          activeCarRoot=modelRoot;
+          stageGroup.add(activeCarRoot);
+          applyPaintStyle();applyHeadlights();
+          document.querySelector("#modelStatusLabel").textContent=label;
+          loadingEl.style.display="none";
+        }
+
+        const dracoLoader=new DRACOLoader();
+        dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
+        const gltfLoader=new GLTFLoader();
+        gltfLoader.setDRACOLoader(dracoLoader);
+
+        gltfLoader.load(
+          "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/models/gltf/ferrari.glb",
+          gltf=>setCarModel(gltf.scene,"PAIZANI 3D GARAGE • FERRARI 458 ITALIA"),
+          undefined,
+          ()=>setCarModel(buildProceduralGT(),"PAIZANI 3D GARAGE • GT SUPERCAR")
+        );
+
+        document.querySelector("#glbUploadInput").addEventListener("change",e=>{
+          const file=e.target.files[0];if(!file)return;
+          loadingEl.textContent="Carregando modelo...";loadingEl.style.display="grid";
+          const url=URL.createObjectURL(file);
+          gltfLoader.load(url,gltf=>{
+            setCarModel(gltf.scene,`PERSONALIZADO • ${file.name.toUpperCase()}`);
+            toast("Modelo 3D carregado!");URL.revokeObjectURL(url);
+          },undefined,()=>{loadingEl.style.display="none";toast("Erro ao ler arquivo 3D.");URL.revokeObjectURL(url);});
+        });
+
+        function updateColorUI(hex){
+          currentColor=hex;
+          document.querySelector("#activeColorHex").textContent=hex.toUpperCase();
+          document.querySelector("#customColorPicker").value=hex;
+          document.querySelectorAll(".swatch[data-color]").forEach(s=>s.classList.toggle("active",s.dataset.color.toLowerCase()===hex.toLowerCase()));
+          applyPaintStyle();
+        }
+
+        document.querySelector("#colorSwatches").addEventListener("click",e=>{
+          const btn=e.target.closest(".swatch[data-color]");if(btn)updateColorUI(btn.dataset.color);
+        });
+        document.querySelector("#customColorPicker").addEventListener("input",e=>updateColorUI(e.target.value));
+
+        document.querySelector("#finishButtons").addEventListener("click",e=>{
+          const btn=e.target.closest("[data-finish]");if(!btn)return;
+          currentFinish=btn.dataset.finish;
+          document.querySelectorAll("#finishButtons .chip-btn").forEach(b=>b.classList.toggle("active",b===btn));
+          applyPaintStyle();
+        });
+
+        const cameraPresets={
+          studio:{pos:[4.6,1.85,5.2],target:[0,0.65,0]},
+          front:{pos:[0,1.25,5.4],target:[0,0.6,0]},
+          wheel:{pos:[2.3,0.75,2.2],target:[1.2,0.4,0.8]},
+          rear:{pos:[0,1.45,-5.4],target:[0,0.65,0]}
+        };
+
+        document.querySelector("#cameraAngles").addEventListener("click",e=>{
+          const angleBtn=e.target.closest("[data-angle]");
+          if(angleBtn){
+            const preset=cameraPresets[angleBtn.dataset.angle];
+            if(preset){camera.position.set(...preset.pos);controls.target.set(...preset.target);controls.update();document.querySelectorAll("[data-angle]").forEach(b=>b.classList.toggle("active",b===angleBtn));}
+            return;
+          }
+          if(e.target.id==="toggleLights"){
+            lightsOn=!lightsOn;e.target.textContent=`Faróis: ${lightsOn?"ON":"OFF"}`;e.target.classList.toggle("active",lightsOn);applyHeadlights();
+          }
+          if(e.target.id==="toggleAutoRotate"){
+            controls.autoRotate=!controls.autoRotate;e.target.textContent=`Giro: ${controls.autoRotate?"ON":"OFF"}`;e.target.classList.toggle("active",controls.autoRotate);
+          }
+        });
+
+        document.querySelector("#reset3d").addEventListener("click",()=>{camera.position.set(4.6,1.85,5.2);controls.target.set(0,0.65,0);controls.update();});
+
+        new ResizeObserver(()=>{
+          const w=container.clientWidth,h=container.clientHeight;
+          if(w>0&&h>0){camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
+        }).observe(container);
+
+        function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}
+        animate();
+      }catch(err){console.error(err);loadingEl.textContent="Erro no WebGL 3D.";}
+    }
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      setupFilters();renderVehicles();renderParts();renderCounts();renderCart();bindEvents();init3D();
+    });
+  </script>
+</body>
+</html>
